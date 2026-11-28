@@ -9,6 +9,8 @@
   if (window.BendrexLagGame) return;
 
   var ATTEMPTS = 5;
+  var MAX_VALID_MS = 2000;
+  var MIN_VALID = 3;
   var WAIT_MIN = 1000;
   var WAIT_MAX = 4000;
   var NEXT_DELAY = 1000;
@@ -25,6 +27,8 @@
   var result = null;
   var score = null;
   var verdict = null;
+  var retry = null;
+  var replayButton = null;
   var share = null;
   var copyButton = null;
   var copyStatus = null;
@@ -164,6 +168,9 @@
     score.id = "lag-score";
     verdict = make("p", "lag-verdict");
     verdict.id = "lag-verdict";
+    retry = make("p", "lag-verdict");
+    retry.id = "lag-retry";
+    retry.hidden = true;
     share = make("p", "lag-share");
     share.id = "lag-share";
     var where = make("p", "lag-where", "Il gioco sta in home: cinque click o tap sul titolo.");
@@ -172,14 +179,14 @@
     copyButton = make("button", "lag-btn lag-btn-primary", "Copia per Instagram");
     copyButton.type = "button";
     copyButton.setAttribute("data-lag-copy", "");
-    var replay = make("button", "lag-btn", "Rigioca");
-    replay.type = "button";
-    replay.setAttribute("data-lag-replay", "");
+    replayButton = make("button", "lag-btn", "Rigioca");
+    replayButton.type = "button";
+    replayButton.setAttribute("data-lag-replay", "");
     var closeBottom = make("button", "lag-btn", "Chiudi");
     closeBottom.type = "button";
     closeBottom.setAttribute("data-lag-close", "");
     actions.appendChild(copyButton);
-    actions.appendChild(replay);
+    actions.appendChild(replayButton);
     actions.appendChild(closeBottom);
 
     copyStatus = make("p", "lag-copy-status");
@@ -190,12 +197,13 @@
 
     result.appendChild(score);
     result.appendChild(verdict);
+    result.appendChild(retry);
     result.appendChild(share);
     result.appendChild(where);
     result.appendChild(actions);
     result.appendChild(copyStatus);
 
-    var help = make("p", "lag-help", "Nessun dato viene salvato: il gioco vive solo in questa pagina.");
+    var help = make("p", "lag-help", "Nessun dato viene salvato: il gioco vive solo in questa pagina. I tentativi oltre 2000 ms non vengono contati.");
     help.id = "lag-help";
 
     dialog.appendChild(head);
@@ -285,11 +293,18 @@
     result.hidden = true;
     result.tabIndex = -1;
     stage.hidden = false;
+    score.hidden = false;
+    verdict.hidden = false;
+    retry.hidden = true;
+    share.hidden = false;
+    copyButton.hidden = false;
+    copyButton.disabled = false;
+    replayButton.textContent = "Rigioca";
     score.textContent = "";
     verdict.textContent = "";
+    retry.textContent = "";
     share.textContent = "";
     copyStatus.textContent = "";
-    copyButton.disabled = false;
   }
 
   function startWait() {
@@ -313,6 +328,9 @@
     pad.className = "lag-pad is-signal";
     pad.setAttribute("aria-label", "LAG: clicca ora");
     status.textContent = "LAG! Clicca ora.";
+    state.signalTimer = later(function () {
+      if (state && state.phase === "signal") missedSignal();
+    }, MAX_VALID_MS);
     if (document.activeElement !== pad) {
       try {
         pad.focus({ preventScroll: true });
@@ -347,6 +365,14 @@
 
   function recordTime() {
     var ms = Math.max(1, Math.round(now() - state.signalAt));
+    if (state.signalTimer) {
+      window.clearTimeout(state.signalTimer);
+      state.signalTimer = 0;
+    }
+    if (ms > MAX_VALID_MS) {
+      missedSignal();
+      return;
+    }
     state.times.push(ms);
     state.phase = "next";
     pad.textContent = ms + " ms";
@@ -369,13 +395,67 @@
     }, NEXT_DELAY);
   }
 
-  function showResult() {
-    if (!state || state.phase !== "next") return;
-    var total = 0;
-    for (var i = 0; i < state.times.length; i += 1) {
-      total += state.times[i];
+  function missedSignal() {
+    if (!state || state.phase !== "signal") return;
+    if (state.signalTimer) {
+      window.clearTimeout(state.signalTimer);
+      state.signalTimer = 0;
     }
-    var average = Math.round(total / ATTEMPTS);
+    state.phase = "missed";
+    state.times.push(null);
+    pad.textContent = "Tempo scaduto";
+    pad.className = "lag-pad is-early";
+    pad.setAttribute("aria-label", "Tempo scaduto. Tentativo non contato.");
+    times.appendChild(make("li", "is-invalid", state.times.length + ". non contato"));
+
+    if (state.times.length >= ATTEMPTS) {
+      progress.textContent = "5 tentativi completati";
+      status.textContent = "Tentativo non contato: oltre 2000 ms. Calcolo il risultato.";
+      later(showResult, NEXT_DELAY);
+      return;
+    }
+
+    state.attempt = state.times.length + 1;
+    progress.textContent = "Tentativo " + state.attempt + " di 5";
+    status.textContent = "Tempo scaduto: tentativo non contato. Passo al prossimo.";
+    later(function () {
+      if (state && state.phase === "missed") startWait();
+    }, NEXT_DELAY);
+  }
+
+  function showResult() {
+    if (!state || (state.phase !== "next" && state.phase !== "missed")) return;
+    var valid = [];
+    for (var i = 0; i < state.times.length; i += 1) {
+      if (typeof state.times[i] === "number") valid.push(state.times[i]);
+    }
+
+    if (valid.length < MIN_VALID) {
+      state.phase = "retry";
+      score.hidden = true;
+      score.textContent = "";
+      verdict.hidden = true;
+      verdict.textContent = "";
+      share.hidden = true;
+      share.textContent = "";
+      copyButton.hidden = true;
+      copyButton.disabled = true;
+      retry.hidden = false;
+      retry.textContent = "Hai completato " + valid.length + " tentativi validi su 5. Ripeti la prova per ottenere un punteggio.";
+      replayButton.textContent = "Riprova";
+      result.hidden = false;
+      stage.hidden = true;
+      progress.textContent = "Meno di 3 tentativi validi";
+      status.textContent = "Meno di 3 tentativi validi su 5. Ripeti la prova per ottenere un punteggio.";
+      result.focus();
+      return;
+    }
+
+    var total = 0;
+    for (var j = 0; j < valid.length; j += 1) {
+      total += valid[j];
+    }
+    var average = Math.round(total / valid.length);
     state.average = average;
     state.phase = "result";
 
@@ -388,15 +468,21 @@
       message = "Forse è il momento di cambiare monitor... o di fare una pausa.";
     }
 
-    score.textContent = "Media: " + average + " ms";
+    score.hidden = false;
+    verdict.hidden = false;
+    retry.hidden = true;
+    share.hidden = false;
+    copyButton.hidden = false;
+    copyButton.disabled = false;
+    replayButton.textContent = "Rigioca";
+    score.textContent = "Media su " + valid.length + " tentativi validi: " + average + " ms";
     verdict.textContent = message;
     share.textContent = "Ho fatto " + average + " ms a «Reazione al lag» su bendrex.it";
     copyStatus.textContent = "";
-    copyButton.disabled = false;
     result.hidden = false;
     stage.hidden = true;
     progress.textContent = "5 tentativi completati";
-    status.textContent = "Risultato: " + average + " ms di media. " + message;
+    status.textContent = "Risultato: " + average + " ms di media su " + valid.length + " tentativi validi. " + message;
     result.focus();
   }
 
