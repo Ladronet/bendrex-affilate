@@ -12,6 +12,10 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#07080C" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .glitch[role="button"]:focus-visible { outline: 2px solid #22d3ee; outline-offset: 4px; border-radius: 2px; }
+  </style>
   <link rel="canonical" href="https://bendrex.it/">
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bendrex" />
@@ -228,9 +232,10 @@
   </header>
 
   <main id="main">
+    <p id="lag-live" class="sr-only" role="status" aria-live="polite"></p>
     <section class="hero container">
       <span class="eyebrow">Hub · Gaming &amp; Hardware</span>
-      <h1><span class="glitch" data-text="Il gaming che conta, senza rumore.">Il gaming che conta, senza rumore.</span></h1>
+      <h1><span class="glitch" id="lag-trigger" data-text="Il gaming che conta, senza rumore." tabindex="0" role="button" aria-haspopup="dialog" aria-label="Il gaming che conta, senza rumore.">Il gaming che conta, senza rumore.</span></h1>
       <p class="lead">Build con prezzi rilevati e link ai negozi, news con fonte e data, calendario eventi aggiornato al 23/11/2026. Tutto in un solo posto.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="build-pc.html">Scopri le Build</a>
@@ -505,6 +510,12 @@
         <a class="btn btn-primary" href="build-pc.html">Esplora le Build</a>
         <a class="btn btn-ghost" href="eventi.html">Segui gli Eventi</a>
       </div>
+    </section>
+
+    <section class="section container" id="reazione-al-lag-descrizione" aria-labelledby="reazione-al-lag-titolo">
+      <h2 class="section-title" id="reazione-al-lag-titolo">Il minigioco nascosto: Reazione al lag</h2>
+      <p class="section-sub">Un easter egg in home, senza peso sulla pagina.</p>
+      <p>«Reazione al lag» è il minigioco nascosto di Bendrex. Si attiva con cinque click o tap ravvicinati, entro circa 2,5 secondi, sulla scritta «Il gaming che conta, senza rumore.» in cima alla home; da tastiera bastano cinque pressioni di Invio o Spazio sullo stesso elemento. Dopo l'avvio il segnale «LAG» compare dopo un'attesa casuale tra uno e quattro secondi e il tempo di reazione viene misurato in millisecondi, dal momento in cui il segnale appare al click. Si gioca in cinque tentativi e il punteggio finale è la media dei tempi. Il gioco carica il proprio codice solo all'attivazione e non usa cookie né salva dati.</p>
     </section>
   </main>
 

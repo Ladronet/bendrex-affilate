@@ -65,6 +65,73 @@
     year.textContent = String(new Date().getFullYear());
   }
 
+  // Easter egg: cinque click o tap ravvicinati sul claim aprono il minigioco.
+  // Il codice del gioco e il suo CSS arrivano solo al quinto click.
+  var lagTrigger = document.getElementById("lag-trigger");
+  var lagLive = document.getElementById("lag-live");
+  if (lagTrigger) {
+    var lagClicks = 0;
+    var lagFirst = 0;
+    var lagLoading = false;
+    var LAG_WINDOW = 2500;
+
+    var lagAnnounce = function (message) {
+      if (lagLive) lagLive.textContent = message;
+    };
+
+    var lagLoad = function () {
+      if (window.BendrexLagGame && typeof window.BendrexLagGame.open === "function") {
+        window.BendrexLagGame.open(lagTrigger);
+        return;
+      }
+      if (lagLoading) return;
+      lagLoading = true;
+      lagAnnounce("Caricamento del minigioco Reazione al lag.");
+      lagTrigger.setAttribute("aria-busy", "true");
+
+      var script = document.createElement("script");
+      script.src = "js/lag-game.js";
+      script.async = true;
+      script.onload = function () {
+        lagLoading = false;
+        lagTrigger.removeAttribute("aria-busy");
+        if (window.BendrexLagGame && typeof window.BendrexLagGame.open === "function") {
+          window.BendrexLagGame.open(lagTrigger);
+        } else {
+          lagAnnounce("Il minigioco non è disponibile. Riprova più tardi.");
+        }
+      };
+      script.onerror = function () {
+        lagLoading = false;
+        lagTrigger.removeAttribute("aria-busy");
+        lagAnnounce("Il minigioco non è disponibile. Riprova più tardi.");
+      };
+      document.body.appendChild(script);
+    };
+
+    var lagCount = function () {
+      var now = Date.now();
+      if (!lagClicks || now - lagFirst > LAG_WINDOW) {
+        lagClicks = 1;
+        lagFirst = now;
+        return;
+      }
+      lagClicks += 1;
+      if (lagClicks >= 5) {
+        lagClicks = 0;
+        lagLoad();
+      }
+    };
+
+    lagTrigger.addEventListener("click", lagCount);
+    lagTrigger.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " " && event.key !== "Spacebar") return;
+      if (event.repeat) return;
+      event.preventDefault();
+      lagCount();
+    });
+  }
+
   // Reveal on scroll (skipped with reduced motion or when unsupported)
   var revealTargets = document.querySelectorAll(".card, .timeline li");
   if (revealTargets.length) {
