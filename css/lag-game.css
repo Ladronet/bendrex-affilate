@@ -201,12 +201,6 @@ body.lag-open { overflow: hidden; }
   line-height: 1.5;
 }
 
-.lag-where {
-  margin: 0 0 14px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
 .lag-actions {
   display: flex;
   flex-wrap: wrap;

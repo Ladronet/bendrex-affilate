@@ -173,7 +173,6 @@
     retry.hidden = true;
     share = make("p", "lag-share");
     share.id = "lag-share";
-    var where = make("p", "lag-where", "Il gioco sta in home: cinque click o tap sul titolo.");
 
     var actions = make("div", "lag-actions");
     copyButton = make("button", "lag-btn lag-btn-primary", "Copia per Instagram");
@@ -199,7 +198,6 @@
     result.appendChild(verdict);
     result.appendChild(retry);
     result.appendChild(share);
-    result.appendChild(where);
     result.appendChild(actions);
     result.appendChild(copyStatus);
 
