@@ -530,6 +530,7 @@ tbody tr:hover { background: rgba(34, 211, 238, 0.04); }
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
+.product-pick > :last-child { margin-bottom: 0; }
 .product-pick-button-label {
   min-width: 0;
   overflow-wrap: anywhere;

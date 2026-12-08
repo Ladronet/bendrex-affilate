@@ -23,8 +23,8 @@
   - niente prezzo dentro o accanto al pulsante, se non arriva dall'API o da un
     link servito da Amazon;
   - una sola azione, un solo prodotto per blocco;
-  - la formula Amazon va ripetuta vicino al pulsante, integra, perché la
-    dichiarazione deve stare accanto al link.
+  - non ripetere nel blocco la formula Amazon: è già nel footer del sito. La
+    pillola «Link affiliato» sopra il titolo segnala il link.
 
   Prima della pubblicazione:
   - aggiornare <lastmod> della pagina in sitemap.xml con la data del commit;
@@ -41,5 +41,4 @@
   <h2>Prodotto consigliato</h2>
   <p class="spec-muted">{{MOTIVO}}</p>
   <p><a class="btn btn-primary" href="https://www.amazon.it/dp/{{ASIN}}?tag=bendrex01-21" target="_blank" rel="sponsored nofollow noopener"><span class="product-pick-button-label">{{NOME_PRODOTTO}} su Amazon</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a></p>
-  <p><small class="spec-muted">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</small></p>
 </aside>
