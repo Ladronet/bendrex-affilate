@@ -1,0 +1,45 @@
+<!--
+  COMPONENTE — Prodotto consigliato (link affiliato Amazon)
+  File: componenti/prodotto-consigliato.txt
+
+  Uso: copiare il blocco sotto dentro <main>, dopo la parte che parla dei modelli
+  e prima delle conclusioni/domande finali. Non modificare il rel del link.
+
+  Classi riusate dal sito: .pill, .btn, .btn-primary, .spec-muted.
+  Classi del componente: .product-pick (contenitore), .product-pick-button-label
+  (solo per far andare a capo il nome del prodotto senza overflow).
+
+  Segnaposto da sostituire:
+  - {{NOME_PRODOTTO}}      nome commerciale breve, senza claim di classifica
+  - {{ASIN}}               ASIN Amazon verificato (10 caratteri)
+  - {{MOTIVO}}             una frase verificabile, senza prezzo e senza "migliore"
+  - {{DATA_VERIFICA}}      giorno della verifica, formato GG/MM/AAAA
+  - {{ORA_VERIFICA}}       ora della verifica, formato HH:MM
+  - {{CAP}}                CAP usato per la verifica di consegna
+  - {{DETTAGLI_VERIFICA}}  taglio e condizioni, es. "taglio esatto, offerta
+                           principale attiva, spedizione Amazon"
+
+  Regole:
+  - niente prezzo dentro o accanto al pulsante, se non arriva dall'API o da un
+    link servito da Amazon;
+  - una sola azione, un solo prodotto per blocco;
+  - la formula Amazon va ripetuta vicino al pulsante, integra, perché la
+    dichiarazione deve stare accanto al link.
+
+  Prima della pubblicazione:
+  - aggiornare <lastmod> della pagina in sitemap.xml con la data del commit;
+  - non toccare title, meta description, canonical, URL e H1 esistenti;
+  - controllare che i link in entrata restino 8.
+
+  Il commento sopra il blocco deve iniziare con "Link Amazon verificato il" e
+  contenere data, ora, CAP, ASIN, nome prodotto e condizioni verificate.
+-->
+
+<!-- Link Amazon verificato il {{DATA_VERIFICA}} {{ORA_VERIFICA}} CET, consegna {{CAP}}: ASIN {{ASIN}} = {{NOME_PRODOTTO}} ({{DETTAGLI_VERIFICA}}). Prezzo non pubblicato: le policy Amazon ammettono prezzi solo da API o da link servito da Amazon. -->
+<aside class="product-pick">
+  <span class="pill">Link affiliato</span>
+  <h2>Prodotto consigliato</h2>
+  <p class="spec-muted">{{MOTIVO}}</p>
+  <p><a class="btn btn-primary" href="https://www.amazon.it/dp/{{ASIN}}?tag=bendrex01-21" target="_blank" rel="sponsored nofollow noopener"><span class="product-pick-button-label">{{NOME_PRODOTTO}} su Amazon</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a></p>
+  <p><small class="spec-muted">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</small></p>
+</aside>

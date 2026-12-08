@@ -71,6 +71,18 @@ img, svg { max-width: 100%; height: auto; display: block; }
 }
 .skip-link:focus { left: 8px; top: 8px; }
 
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Nav ---------- */
 .site-header {
   position: sticky;
@@ -487,6 +499,41 @@ tbody tr:hover { background: rgba(34, 211, 238, 0.04); }
 .article ul li, .article ol li { color: var(--muted); margin: 6px 0; }
 .article ul li::marker { color: var(--cyan); }
 .article ol li::marker { color: var(--magenta); }
+
+/* ---------- Prodotto consigliato (componente affiliato) ----------
+   Markup canonico: componenti/prodotto-consigliato.txt
+   Riusa .pill, .btn, .btn-primary e .spec-muted già presenti. */
+.product-pick {
+  margin: 30px 0 28px;
+  padding: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 160% at 100% 0%, rgba(232, 121, 249, 0.10), transparent 55%),
+    var(--panel-solid);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+}
+.product-pick h2 {
+  margin: 8px 0 10px;
+  font-size: 19px;
+}
+.product-pick .btn {
+  justify-content: center;
+  max-width: 100%;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: none;
+}
+.product-pick .btn:hover { text-shadow: none; }
+.product-pick .btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.product-pick-button-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
