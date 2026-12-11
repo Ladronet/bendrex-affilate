@@ -33,9 +33,71 @@
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Bendrex",
+      "url": "https://bendrex.it/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bendrex.it/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.instagram.com/bendrex_officialsite/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "Bendrex",
+      "url": "https://bendrex.it/",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bendrex.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://bendrex.it/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Game Awards 2026: vincitori e annunci",
+          "item": "https://bendrex.it/the-game-awards-2026-vincitori.html"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "The Game Awards 2026: vincitori e annunci",
+      "description": "Chi ha vinto ai The Game Awards 2026, categoria per categoria, e cosa cambia per chi gioca su PC: premi, annunci della serata e candidati principali.",
+      "inLanguage": "it-IT",
+      "datePublished": "2026-12-11T05:43:00+01:00",
+      "dateModified": "2026-12-11T05:43:00+01:00",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bendrex.it/the-game-awards-2026-vincitori.html"
+      },
+      "image": [
+        "https://bendrex.it/img/og-tga-2026-vincitori-1200x630.jpg"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Redazione BENDREX",
+        "url": "https://bendrex.it/"
+      },
+      "publisher": {
         "@type": "Organization",
         "name": "Bendrex",
         "url": "https://bendrex.it/",
@@ -44,97 +106,18 @@
           "url": "https://bendrex.it/icon-512.png",
           "width": 512,
           "height": 512
-        },
-        "sameAs": [
-          "https://www.instagram.com/bendrex_officialsite/"
-        ]
+        }
       },
-      {
-        "@type": "WebSite",
-        "name": "Bendrex",
-        "url": "https://bendrex.it/",
-        "inLanguage": "it-IT"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bendrex.it/" },
-          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://bendrex.it/blog.html" },
-          { "@type": "ListItem", "position": 3, "name": "The Game Awards 2026: vincitori e annunci", "item": "https://bendrex.it/the-game-awards-2026-vincitori.html" }
-        ]
-      },
-      {
-        "@type": "NewsArticle",
-        "headline": "The Game Awards 2026: vincitori e annunci",
-        "description": "Chi ha vinto ai The Game Awards 2026, categoria per categoria, e cosa cambia per chi gioca su PC: premi, annunci della serata e candidati principali.",
-        "inLanguage": "it-IT",
-        "datePublished": "2026-12-11T05:43:00+01:00",
-        "dateModified": "2026-12-11T05:43:00+01:00",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://bendrex.it/the-game-awards-2026-vincitori.html"
-        },
-        "image": [
-          "https://bendrex.it/img/og-tga-2026-vincitori-1200x630.jpg"
-        ],
-        "author": {
-          "@type": "Organization",
-          "name": "Redazione BENDREX",
-          "url": "https://bendrex.it/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Bendrex",
-          "url": "https://bendrex.it/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://bendrex.it/icon-512.png",
-            "width": 512,
-            "height": 512
-          }
-        },
-        "articleSection": "News",
-        "keywords": ["the game awards 2026", "vincitori the game awards", "game of the year 2026", "the game awards annunci"]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Dove si può rivedere la cerimonia dei The Game Awards 2026?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "La diretta è passata sui canali ufficiali dell'evento, YouTube e Twitch compresi, ed è gratuita. La registrazione completa resta sui canali ufficiali, mentre i singoli annunci vengono pubblicati dai publisher."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Come si vota ai The Game Awards?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Si vota sul sito ufficiale con un account Google, X o Facebook, una scelta per categoria su 30 categorie. Il voto del pubblico 2026 si è chiuso il 9 dicembre alle 18:00 PT, le 3:00 del 10 dicembre in Italia."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Chi decide i vincitori dei The Game Awards?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Il risultato combina il voto di una giuria di oltre cento testate e quello del pubblico, che pesa il 10%. La categoria Players' Voice è invece decisa interamente dai voti del pubblico."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "I giochi premiati si possono giocare su PC?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Non tutti. Grand Theft Auto VI, per esempio, è uscito solo su PS5 e Xbox Series X|S, mentre 007 First Light, Control Resonant, Phantom Blade Zero e Resident Evil Requiem hanno una versione PC."
-            }
-          }
-        ]
-      }
-    ]
-  }
+      "articleSection": "News",
+      "keywords": [
+        "the game awards 2026",
+        "vincitori the game awards",
+        "game of the year 2026",
+        "the game awards annunci"
+      ]
+    }
+  ]
+}
   </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="583e2353-94b2-45ab-9a37-2785ddf033b6" data-domains="bendrex.it" data-do-not-track="true"></script>
 </head>

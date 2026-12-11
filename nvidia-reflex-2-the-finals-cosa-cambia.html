@@ -33,9 +33,71 @@
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Bendrex",
+      "url": "https://bendrex.it/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bendrex.it/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.instagram.com/bendrex_officialsite/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "Bendrex",
+      "url": "https://bendrex.it/",
+      "inLanguage": "it-IT"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bendrex.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://bendrex.it/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NVIDIA Reflex 2: cos'è e su quali RTX funziona",
+          "item": "https://bendrex.it/nvidia-reflex-2-the-finals-cosa-cambia.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "NVIDIA Reflex 2: cos'è e su quali RTX funziona",
+      "description": "Reflex 2 è uscito il 10 dicembre in THE FINALS e gira su tutte le GeForce RTX. I guadagni misurati però ci sono solo per due schede.",
+      "inLanguage": "it-IT",
+      "datePublished": "2026-12-11T02:12:44+01:00",
+      "dateModified": "2026-12-11T02:12:44+01:00",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bendrex.it/nvidia-reflex-2-the-finals-cosa-cambia.html"
+      },
+      "image": [
+        "https://bendrex.it/img/og-reflex2-1200x630.jpg"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Redazione BENDREX",
+        "url": "https://bendrex.it/"
+      },
+      "publisher": {
         "@type": "Organization",
         "name": "Bendrex",
         "url": "https://bendrex.it/",
@@ -44,102 +106,26 @@
           "url": "https://bendrex.it/icon-512.png",
           "width": 512,
           "height": 512
-        },
-        "sameAs": [
-          "https://www.instagram.com/bendrex_officialsite/"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "name": "Bendrex",
-        "url": "https://bendrex.it/",
-        "inLanguage": "it-IT"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bendrex.it/" },
-          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://bendrex.it/blog.html" },
-          { "@type": "ListItem", "position": 3, "name": "NVIDIA Reflex 2: cos'è e su quali RTX funziona", "item": "https://bendrex.it/nvidia-reflex-2-the-finals-cosa-cambia.html" }
-        ]
-      },
-      {
-        "@type": "Article",
-        "headline": "NVIDIA Reflex 2: cos'è e su quali RTX funziona",
-        "description": "Reflex 2 è uscito il 10 dicembre in THE FINALS e gira su tutte le GeForce RTX. I guadagni misurati però ci sono solo per due schede.",
-        "inLanguage": "it-IT",
-        "datePublished": "2026-12-11T02:12:44+01:00",
-        "dateModified": "2026-12-11T02:12:44+01:00",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://bendrex.it/nvidia-reflex-2-the-finals-cosa-cambia.html"
-        },
-        "image": [
-          "https://bendrex.it/img/og-reflex2-1200x630.jpg"
-        ],
-        "author": {
-          "@type": "Organization",
-          "name": "Redazione BENDREX",
-          "url": "https://bendrex.it/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Bendrex",
-          "url": "https://bendrex.it/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://bendrex.it/icon-512.png",
-            "width": 512,
-            "height": 512
-          }
-        },
-        "articleSection": "Hardware",
-        "keywords": ["nvidia reflex 2", "reflex 2 the finals", "frame warp", "latenza"],
-        "about": {
-          "@type": "VideoGame",
-          "name": "THE FINALS",
-          "publisher": { "@type": "Organization", "name": "Embark Studios" }
         }
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Reflex 2 funziona su RTX 20, 30 e 40?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sì. NVIDIA dichiara il supporto su tutte le GeForce RTX, desktop e notebook, incluse le serie 20, 30 e 40, più i sistemi RTX Spark. Restano fuori le GeForce GTX 10 e 16."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Serve una GeForce RTX 50 per usare Reflex 2?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. All'annuncio del CES 2025 era indicato come esclusiva delle schede Blackwell, la serie RTX 50. Al lancio del 10 dicembre 2026 NVIDIA ha esteso il supporto a tutte le GeForce RTX."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Reflex 2 riduce la latenza del click?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, e NVIDIA lo scrive nella sua pagina: Frame Warp riduce la latenza della rotazione della camera, non quella del click del mouse."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Reflex 2 si può usare insieme a DLSS Frame Generation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. NVIDIA dichiara che Reflex 2 non è compatibile con DLSS Frame Generation, mentre funziona con DLSS Super Resolution."
-            }
-          }
-        ]
+      "articleSection": "Hardware",
+      "keywords": [
+        "nvidia reflex 2",
+        "reflex 2 the finals",
+        "frame warp",
+        "latenza"
+      ],
+      "about": {
+        "@type": "VideoGame",
+        "name": "THE FINALS",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Embark Studios"
+        }
       }
-    ]
-  }
+    }
+  ]
+}
   </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="583e2353-94b2-45ab-9a37-2785ddf033b6" data-domains="bendrex.it" data-do-not-track="true"></script>
 </head>
