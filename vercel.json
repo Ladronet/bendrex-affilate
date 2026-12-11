@@ -1,6 +1,21 @@
 {
   "redirects": [
     {
+      "source": "/the-game-awards-2026-come-votare-diretta.html",
+      "destination": "/the-game-awards-2026-vincitori.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/gta6-precaricamento.html",
+      "destination": "/gta6.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/gta6-ban-psn.html",
+      "destination": "/gta6.html",
+      "statusCode": 301
+    },
+    {
       "source": "/dreadmoor-early-access-steam-prezzo-requisiti.html",
       "destination": "/dreadmoor-gioco-pesca-horror.html",
       "statusCode": 301
