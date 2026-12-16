@@ -31,16 +31,70 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Nessun case è silenzioso da solo: decide l'aria che passa",
-    "description": "Un case non è silenzioso per definizione: contano portata d'aria, filtri puliti, giri delle ventole e spazio per la GPU. Le misure che servono.",
-    "datePublished": "2026-12-01",
-    "dateModified": "2026-12-01",
-    "inLanguage": "it-IT",
-    "author": { "@type": "Organization", "name": "Redazione BENDREX" },
-    "publisher": { "@type": "Organization", "name": "BENDREX.IT", "url": "https://bendrex.it/" },
-    "mainEntityOfPage": "https://bendrex.it/articolo-case-e-silenzio-aria-filtri-e-spazio.html",
-    "image": "https://bendrex.it/img/articolo-case-e-silenzio-aria-filtri-e-spazio-1200x630.jpg"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Bendrex",
+        "url": "https://bendrex.it/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bendrex.it/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "sameAs": [
+          "https://www.instagram.com/bendrex_officialsite/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Bendrex",
+        "url": "https://bendrex.it/",
+        "inLanguage": "it-IT"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://bendrex.it/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Build PC",
+            "item": "https://bendrex.it/build-pc.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Case",
+            "item": "https://bendrex.it/articolo-case-e-silenzio-aria-filtri-e-spazio.html"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Nessun case è silenzioso da solo: decide l'aria che passa",
+        "description": "Un case non è silenzioso per definizione: contano portata d'aria, filtri puliti, giri delle ventole e spazio per la GPU. Le misure che servono.",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "inLanguage": "it-IT",
+        "author": {
+          "@type": "Organization",
+          "name": "Redazione BENDREX"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BENDREX.IT",
+          "url": "https://bendrex.it/"
+        },
+        "mainEntityOfPage": "https://bendrex.it/articolo-case-e-silenzio-aria-filtri-e-spazio.html",
+        "image": "https://bendrex.it/img/articolo-case-e-silenzio-aria-filtri-e-spazio-1200x630.jpg"
+      }
+    ]
   }
   </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="583e2353-94b2-45ab-9a37-2785ddf033b6" data-domains="bendrex.it" data-do-not-track="true"></script>
@@ -153,6 +207,8 @@
       </div>
 
       <p>La sequenza utile, se stai scegliendo i pezzi, è questa: prima la scheda video e il suo dissipatore, poi il case che la ospita con il radiatore che vuoi montare, poi le ventole. Poche, grandi, PWM, con una curva che in idle sta bassa. Chi parte dalle ventole compra rumore. Per gli altri numeri della build, la lunghezza delle schede video è nella prova della <a href="articolo-rtx-5070.html">RTX 5070</a>, lo spazio per i cavi e la lunghezza dell'alimentatore nella guida su <a href="articolo-alimentatore-quanti-watt.html">quanti watt serve l'alimentatore</a>, e l'ordine dei pezzi in <a href="build-pc.html">build PC</a>.</p>
+
+      <p>Per altri approfondimenti su rumore e raffreddamento, leggi le <a href="blog.html">altre guide su case, ventole e silenzio nel blog</a>.</p>
 
       <div class="notice">
         <p>Dati rilevati il 1 dicembre 2026. Misure acustiche e termiche: ComputerBase, 17 marzo 2026 (Antec Flux Pro Noctua Edition), 19 giugno 2026 (NZXT H6 RGB+) e 23 gennaio 2025 (RTX 5090 FE). Sezioni e pressione: SilverStone. Filtri e manutenzione: Puget Systems, 21 marzo 2025. Specifiche dei tre case: schede tecniche dei produttori.</p>
